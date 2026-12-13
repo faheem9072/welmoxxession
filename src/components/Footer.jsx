@@ -1,7 +1,7 @@
 import React, { useState } from "react";
-import { ArrowRight, MapPin, Phone, MessageSquare, Check, Lock } from "lucide-react";
+import { ArrowRight, MapPin, Phone, MessageSquare, Check } from "lucide-react";
 
-export default function Footer({ brand, onOpenInfo, onOpenAdmin }) {
+export default function Footer({ brand, onOpenInfo }) {
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
 
@@ -170,19 +170,6 @@ export default function Footer({ brand, onOpenInfo, onOpenAdmin }) {
                   >
                     Terms &amp; Conditions
                   </button>
-                </li>
-                <li>
-                  <a
-                    href="/admin"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      onOpenAdmin();
-                    }}
-                    className="inline-flex items-center gap-1.5 text-sky-300 hover:text-white"
-                  >
-                    <Lock className="h-3 w-3" />
-                    <span>Admin Panel</span>
-                  </a>
                 </li>
               </ul>
             </div>

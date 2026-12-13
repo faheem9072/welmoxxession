@@ -109,7 +109,6 @@ export default function App() {
       <Footer
         brand={brand}
         onOpenInfo={setInfoKey}
-        onOpenAdmin={() => navigate("/admin")}
       />
       <InfoModal brand={brand} infoKey={infoKey} onClose={() => setInfoKey(null)} />
 
