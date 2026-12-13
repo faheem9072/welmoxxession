@@ -1,8 +1,7 @@
 import React, { useState } from "react";
-import { ArrowRight, MapPin, Phone, MessageSquare, Check } from "lucide-react";
-import { BRAND } from "../data/catalog";
+import { ArrowRight, MapPin, Phone, MessageSquare, Check, Lock } from "lucide-react";
 
-export default function Footer({ onOpenInfo }) {
+export default function Footer({ brand, onOpenInfo, onOpenAdmin }) {
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
 
@@ -19,7 +18,7 @@ export default function Footer({ onOpenInfo }) {
       <div className="border-y border-blue-100 bg-blue-50/60 py-6">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-4 px-4 sm:flex-row sm:items-center sm:px-6 lg:px-8">
           <p className="font-editorial text-2xl text-slate-900">
-            Also from <span className="text-blue-800">{BRAND.name}</span>
+            Also from <span className="text-blue-800">{brand.name}</span>
           </p>
 
           <div className="flex flex-wrap gap-3">
@@ -60,18 +59,18 @@ export default function Footer({ onOpenInfo }) {
             <div className="lg:col-span-4">
               <div className="inline-flex items-center gap-3 rounded-xl bg-white px-3.5 py-2">
                 <img
-                  src={BRAND.logo}
+                  src={brand.logo || "/images/welmox-logo.png"}
                   alt="WELMOX International Logo"
                   className="h-8 w-auto object-contain"
                 />
-                <span className="text-sm font-extrabold text-blue-950">{BRAND.name}</span>
+                <span className="text-sm font-extrabold text-blue-950">{brand.name}</span>
               </div>
 
               <h3 className="mt-5 text-[11px] font-bold tracking-[0.16em] text-sky-400 uppercase">
                 About Studio
               </h3>
               <p className="mt-2.5 text-xs leading-relaxed text-slate-400">
-                <strong className="text-white">{BRAND.name}</strong> ({BRAND.company}) is a
+                <strong className="text-white">{brand.name}</strong> ({brand.company}) is a
                 corporate and personalized gift box studio crafting branded onboarding kits,
                 executive boxes, and merchandise with in-house branding.
               </p>
@@ -79,23 +78,23 @@ export default function Footer({ onOpenInfo }) {
               <div className="mt-4 space-y-2.5 text-xs text-slate-300">
                 <div className="flex items-start gap-2.5">
                   <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-sky-400" />
-                  <span>{BRAND.address}</span>
+                  <span>{brand.address}</span>
                 </div>
                 <div className="flex items-center gap-2.5">
                   <Phone className="h-4 w-4 shrink-0 text-sky-400" />
-                  <a href={`tel:${BRAND.phoneRaw}`} className="font-semibold hover:text-white">
-                    {BRAND.phoneDisplay}
+                  <a href={`tel:${brand.phoneRaw}`} className="font-semibold hover:text-white">
+                    {brand.phoneDisplay}
                   </a>
                 </div>
                 <div className="flex items-center gap-2.5">
                   <MessageSquare className="h-4 w-4 shrink-0 text-sky-400" />
                   <a
-                    href={BRAND.whatsappUrl}
+                    href={brand.whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="font-semibold hover:text-white"
                   >
-                    WhatsApp: {BRAND.phoneDisplay}
+                    WhatsApp: {brand.phoneDisplay}
                   </a>
                 </div>
               </div>
@@ -172,6 +171,19 @@ export default function Footer({ onOpenInfo }) {
                     Terms &amp; Conditions
                   </button>
                 </li>
+                <li>
+                  <a
+                    href="/admin"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onOpenAdmin();
+                    }}
+                    className="inline-flex items-center gap-1.5 text-sky-300 hover:text-white"
+                  >
+                    <Lock className="h-3 w-3" />
+                    <span>Admin Panel</span>
+                  </a>
+                </li>
               </ul>
             </div>
 
@@ -212,7 +224,7 @@ export default function Footer({ onOpenInfo }) {
 
           <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-blue-900/60 pt-6 text-[11px] text-slate-500 sm:flex-row sm:items-center">
             <p>
-              © {new Date().getFullYear()} {BRAND.name} · {BRAND.company}. All rights reserved.
+              © {new Date().getFullYear()} {brand.name} · {brand.company}. All rights reserved.
             </p>
             <p>
               All product concepts feature WELMOX studio branding; custom sets are branded with your

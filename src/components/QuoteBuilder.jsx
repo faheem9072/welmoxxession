@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import { Clock, MapPin, Phone, MessageSquare, CheckCircle2, Trash2 } from "lucide-react";
-import { BRAND } from "../data/catalog";
 
 const OCCASION_CHOICES = [
   "Employee Onboarding",
@@ -13,7 +12,7 @@ const OCCASION_CHOICES = [
 
 const QUANTITY_CHOICES = ["10–25 boxes", "25–50 boxes", "50–100 boxes", "100–250 boxes", "250+ boxes"];
 
-export default function QuoteBuilder({ selectedSets, savedItems, onRemoveSet, onRemoveItem }) {
+export default function QuoteBuilder({ brand, selectedSets, savedItems, onRemoveSet, onRemoveItem }) {
   const [occasion, setOccasion] = useState("Employee Onboarding");
   const [quantity, setQuantity] = useState("50–100 boxes");
   const [budget, setBudget] = useState("");
@@ -29,7 +28,7 @@ export default function QuoteBuilder({ selectedSets, savedItems, onRemoveSet, on
     const allPicked = [...pickedSets, ...pickedGallery];
 
     const lines = [
-      `Hello ${BRAND.name} (${BRAND.company}),`,
+      `Hello ${brand.name} (${brand.company}),`,
       `I would like corporate gift box options:`,
       ``,
       `• Occasion: ${occasion}`,
@@ -41,7 +40,8 @@ export default function QuoteBuilder({ selectedSets, savedItems, onRemoveSet, on
       allPicked.length > 0 ? `• Shortlisted items:\n  - ${allPicked.join("\n  - ")}` : null,
     ].filter(Boolean);
 
-    return `${BRAND.whatsappUrl}?text=${encodeURIComponent(lines.join("\n"))}`;
+    const waBase = brand.whatsappUrl || `https://wa.me/${brand.phoneRaw}`;
+    return `${waBase}?text=${encodeURIComponent(lines.join("\n"))}`;
   };
 
   return (
@@ -72,8 +72,12 @@ export default function QuoteBuilder({ selectedSets, savedItems, onRemoveSet, on
                   <Clock className="h-4 w-4" />
                   <span>Working Hours</span>
                 </div>
-                <p className="mt-2 font-editorial text-xl text-white">Monday to Saturday</p>
-                <p className="text-sm text-blue-200/80">9:30 AM to 6:00 PM</p>
+                <p className="mt-2 font-editorial text-xl text-white">
+                  {brand.hours?.split(",")[0] || "Monday to Saturday"}
+                </p>
+                <p className="text-sm text-blue-200/80">
+                  {brand.hours?.split(",")[1]?.trim() || "9:30 AM to 6:00 PM"}
+                </p>
               </div>
 
               <div className="border-t border-blue-800/60 pt-5">
@@ -81,7 +85,7 @@ export default function QuoteBuilder({ selectedSets, savedItems, onRemoveSet, on
                   <MapPin className="h-4 w-4" />
                   <span>Studio Address</span>
                 </div>
-                <p className="mt-2 text-sm leading-relaxed text-blue-100">{BRAND.address}</p>
+                <p className="mt-2 text-sm leading-relaxed text-blue-100">{brand.address}</p>
               </div>
 
               <div className="border-t border-blue-800/60 pt-5">
@@ -90,10 +94,10 @@ export default function QuoteBuilder({ selectedSets, savedItems, onRemoveSet, on
                   <span>Direct Line</span>
                 </div>
                 <a
-                  href={`tel:${BRAND.phoneRaw}`}
+                  href={`tel:${brand.phoneRaw}`}
                   className="mt-2 inline-block text-lg font-bold text-white transition hover:text-sky-300"
                 >
-                  {BRAND.phoneDisplay}
+                  {brand.phoneDisplay}
                 </a>
               </div>
             </div>
@@ -107,7 +111,6 @@ export default function QuoteBuilder({ selectedSets, savedItems, onRemoveSet, on
           {/* Middle Form Card */}
           <div className="rounded-2xl bg-white p-6 text-slate-900 shadow-xl sm:p-7 lg:col-span-5">
             <div className="space-y-5">
-              {/* Step 1: Occasion */}
               <div>
                 <label className="flex items-center gap-2 text-xs font-bold text-slate-900">
                   <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-blue-700 text-[11px] font-bold text-white">
@@ -133,7 +136,6 @@ export default function QuoteBuilder({ selectedSets, savedItems, onRemoveSet, on
                 </div>
               </div>
 
-              {/* Step 2: Quantity */}
               <div>
                 <label className="flex items-center gap-2 text-xs font-bold text-slate-900">
                   <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-blue-700 text-[11px] font-bold text-white">
@@ -159,7 +161,6 @@ export default function QuoteBuilder({ selectedSets, savedItems, onRemoveSet, on
                 </div>
               </div>
 
-              {/* Step 3 & 4: Budget & Needed By */}
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
                   <label
@@ -203,7 +204,6 @@ export default function QuoteBuilder({ selectedSets, savedItems, onRemoveSet, on
                 </div>
               </div>
 
-              {/* Step 5: Name & Company */}
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
                   <label
@@ -280,7 +280,6 @@ export default function QuoteBuilder({ selectedSets, savedItems, onRemoveSet, on
                 )}
               </dl>
 
-              {/* Selected Sets & Saved Items */}
               <div className="mt-5 border-t border-slate-200 pt-4">
                 <p className="text-xs font-bold tracking-wider text-slate-500 uppercase">
                   Shortlisted boxes ({selectedSets.length + savedItems.length})

@@ -1,7 +1,16 @@
 import React from "react";
 import { ArrowRight } from "lucide-react";
 
-export default function Hero() {
+export default function Hero({ brand, setsCount }) {
+  const heroImgs = brand.heroImages?.length >= 4
+    ? brand.heroImages
+    : [
+        "/images/hero-box.jpg",
+        "/images/hero-executive.jpg",
+        "/images/hero-apparel.jpg",
+        "/images/hero-tumbler.jpg",
+      ];
+
   return (
     <section id="top" className="bg-white pt-10 pb-12 sm:pt-14 sm:pb-16 lg:pt-16 lg:pb-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -11,7 +20,7 @@ export default function Hero() {
             <div className="mb-5 flex items-center gap-3">
               <span className="h-0.5 w-8 rounded-full bg-blue-600" />
               <span className="text-[11px] font-bold tracking-[0.16em] text-blue-800 uppercase">
-                Corporate Gift Boxes &amp; Branded Merchandise
+                {brand.heroEyebrow || "Corporate Gift Boxes & Branded Merchandise"}
               </span>
             </div>
 
@@ -21,8 +30,8 @@ export default function Hero() {
             </h1>
 
             <p className="mt-6 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
-              Gift sets and branded merchandise for teams, clients, dealers and event guests.
-              Chosen to be used, branded with your logo, and packed for each recipient.
+              {brand.heroSubheadline ||
+                "Gift sets and branded merchandise for teams, clients, dealers and event guests. Chosen to be used, branded with your logo, and packed for each recipient."}
             </p>
 
             {/* Primary CTA Row */}
@@ -68,42 +77,42 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Right Bento Photo Mosaic (Matching Reference Model, Blue Accent) */}
+          {/* Right Bento Photo Mosaic */}
           <div className="lg:col-span-6">
             <div className="grid grid-cols-12 gap-3 sm:gap-3.5">
               {/* Tall Left Image */}
               <div className="col-span-5 overflow-hidden rounded-xl border border-slate-200/80 bg-slate-50 shadow-sm">
                 <img
-                  src="/images/hero-box.jpg"
-                  alt="WELMOX curated corporate welcome box with steel bottle, notebook and pen"
+                  src={heroImgs[0]}
+                  alt="WELMOX curated corporate welcome box"
                   className="h-full min-h-[300px] w-full object-cover transition duration-500 hover:scale-105 sm:min-h-[420px]"
                 />
               </div>
 
-              {/* Middle Column (2 Stacked Squares) */}
+              {/* Middle Column */}
               <div className="col-span-4 flex flex-col gap-3 sm:gap-3.5">
                 <div className="flex-1 overflow-hidden rounded-xl border border-slate-200/80 bg-slate-50 shadow-sm">
                   <img
-                    src="/images/hero-executive.jpg"
-                    alt="WELMOX executive dark walnut gift box"
+                    src={heroImgs[1]}
+                    alt="WELMOX executive corporate gift box"
                     className="h-full w-full object-cover transition duration-500 hover:scale-105"
                   />
                 </div>
                 <div className="flex-1 overflow-hidden rounded-xl border border-slate-200/80 bg-slate-50 shadow-sm">
                   <img
-                    src="/images/hero-apparel.jpg"
-                    alt="WELMOX branded polo shirt, cap and canvas tote"
+                    src={heroImgs[2]}
+                    alt="WELMOX branded merchandise"
                     className="h-full w-full object-cover transition duration-500 hover:scale-105"
                   />
                 </div>
               </div>
 
-              {/* Right Column (Tumbler + Blue Stat Card replacing Yellow) */}
+              {/* Right Column */}
               <div className="col-span-3 flex flex-col gap-3 sm:gap-3.5">
                 <div className="flex-[1.35] overflow-hidden rounded-xl border border-slate-200/80 bg-slate-50 shadow-sm">
                   <img
-                    src="/images/hero-tumbler.jpg"
-                    alt="WELMOX laser-engraved insulated tumbler and steel flask"
+                    src={heroImgs[3]}
+                    alt="WELMOX laser-engraved tumbler and steel flask"
                     className="h-full w-full object-cover transition duration-500 hover:scale-105"
                   />
                 </div>
@@ -114,7 +123,7 @@ export default function Hero() {
                   className="group flex flex-1 flex-col justify-between rounded-xl bg-gradient-to-br from-blue-600 via-blue-700 to-blue-900 p-3.5 text-white shadow-md shadow-blue-700/20 transition hover:-translate-y-0.5 hover:shadow-lg sm:p-4"
                 >
                   <span className="font-editorial text-4xl leading-none font-normal sm:text-5xl">
-                    6
+                    {setsCount}
                   </span>
                   <div className="mt-2">
                     <p className="text-[11px] leading-snug font-medium text-blue-50 sm:text-xs">

@@ -1,8 +1,7 @@
 import React, { useState } from "react";
 import { Menu, X, Phone, Sparkles } from "lucide-react";
-import { BRAND } from "../data/catalog";
 
-export default function Navbar({ selectedCount }) {
+export default function Navbar({ brand, selectedCount }) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
@@ -15,17 +14,17 @@ export default function Navbar({ selectedCount }) {
             className="flex items-center gap-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
           >
             <img
-              src={BRAND.logo}
+              src={brand.logo || "/images/welmox-logo.png"}
               alt="WELMOX International Logo"
               className="h-10 w-auto object-contain sm:h-11"
             />
             <div className="hidden h-7 w-px bg-slate-200 sm:block" />
             <div className="flex flex-col">
               <span className="text-sm font-extrabold tracking-tight text-blue-950 sm:text-base">
-                {BRAND.name}
+                {brand.name}
               </span>
               <span className="hidden text-[11px] font-medium text-slate-500 md:block">
-                {BRAND.tagline}
+                {brand.tagline}
               </span>
             </div>
           </a>
@@ -52,11 +51,11 @@ export default function Navbar({ selectedCount }) {
             Range
           </a>
           <a
-            href={`tel:${BRAND.phoneRaw}`}
+            href={`tel:${brand.phoneRaw}`}
             className="ml-1 inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold text-blue-800 transition hover:bg-blue-50"
           >
             <Phone className="h-3.5 w-3.5" />
-            <span className="hidden lg:inline">{BRAND.phoneDisplay}</span>
+            <span className="hidden lg:inline">{brand.phoneDisplay}</span>
           </a>
           <a
             href="#quote-builder"
@@ -112,7 +111,7 @@ export default function Navbar({ selectedCount }) {
               onClick={() => setMobileOpen(false)}
               className="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-blue-50"
             >
-              Six ready sets
+              Ready gift sets
             </a>
             <a
               href="#gallery"
@@ -122,11 +121,11 @@ export default function Navbar({ selectedCount }) {
               Browse range
             </a>
             <a
-              href={`tel:${BRAND.phoneRaw}`}
+              href={`tel:${brand.phoneRaw}`}
               className="mt-1 inline-flex items-center gap-2 rounded-lg bg-blue-50 px-3 py-2 text-sm font-semibold text-blue-800"
             >
               <Phone className="h-4 w-4" />
-              {BRAND.phoneDisplay}
+              {brand.phoneDisplay}
             </a>
           </div>
         </div>

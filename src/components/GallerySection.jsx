@@ -1,16 +1,25 @@
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import { Check, Plus } from "lucide-react";
-import { GALLERY_ITEMS } from "../data/catalog";
 
-const CATEGORIES = ["All", "Gift sets", "Merchandise", "Branding", "Packaging"];
-
-export default function GallerySection({ savedItems, onToggleItem }) {
+export default function GallerySection({ items, savedItems, onToggleItem }) {
   const [activeCategory, setActiveCategory] = useState("All");
 
+  const categories = useMemo(() => {
+    const seen = [];
+    for (const item of items) {
+      if (item.category && !seen.includes(item.category)) {
+        seen.push(item.category);
+      }
+    }
+    return ["All", ...seen];
+  }, [items]);
+
+  const effectiveCategory = categories.includes(activeCategory) ? activeCategory : "All";
+
   const filtered =
-    activeCategory === "All"
-      ? GALLERY_ITEMS
-      : GALLERY_ITEMS.filter((item) => item.category === activeCategory);
+    effectiveCategory === "All"
+      ? items
+      : items.filter((item) => item.category === effectiveCategory);
 
   return (
     <section id="gallery" className="bg-white py-14 sm:py-20">
@@ -28,8 +37,8 @@ export default function GallerySection({ savedItems, onToggleItem }) {
           </div>
 
           <div className="flex flex-wrap gap-2">
-            {CATEGORIES.map((category) => {
-              const active = activeCategory === category;
+            {categories.map((category) => {
+              const active = effectiveCategory === category;
               return (
                 <button
                   key={category}
@@ -77,7 +86,6 @@ export default function GallerySection({ savedItems, onToggleItem }) {
                     className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                   />
 
-                  {/* Top right save pill */}
                   <span
                     className={`absolute top-2.5 right-2.5 inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold shadow-sm transition ${
                       isSaved

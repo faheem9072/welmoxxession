@@ -1,8 +1,8 @@
 import React from "react";
 import { Check, Plus, Sparkles } from "lucide-react";
-import { OCCASIONS, SIX_SETS } from "../data/catalog";
+import { OCCASIONS } from "../data/catalog";
 
-export default function SixSets({ selectedSets, onToggleSet }) {
+export default function SixSets({ sets, selectedSets, onToggleSet }) {
   return (
     <section id="six-sets" className="bg-[#0A1D42] text-white">
       {/* Occasion Marquee Strip */}
@@ -22,7 +22,7 @@ export default function SixSets({ selectedSets, onToggleSet }) {
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <div>
             <h2 className="font-editorial text-4xl leading-tight sm:text-5xl">
-              Six sets, ready for your{" "}
+              {sets.length === 6 ? "Six sets" : `${sets.length} sets`}, ready for your{" "}
               <em className="italic text-sky-300">logo.</em>
             </h2>
             <p className="mt-3 max-w-xl text-sm leading-relaxed text-blue-100/80 sm:text-base">
@@ -40,9 +40,9 @@ export default function SixSets({ selectedSets, onToggleSet }) {
           </a>
         </div>
 
-        {/* 6 Cards Grid */}
+        {/* Dynamic Sets Grid */}
         <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
-          {SIX_SETS.map((set) => {
+          {sets.map((set) => {
             const isSelected = selectedSets.some((s) => s.id === set.id);
             return (
               <div
@@ -69,6 +69,11 @@ export default function SixSets({ selectedSets, onToggleSet }) {
                   <span className="absolute top-2.5 left-2.5 rounded-md bg-white/95 px-2 py-0.5 text-[10px] font-bold tracking-wide text-blue-800 shadow-sm backdrop-blur-sm">
                     {set.tag}
                   </span>
+                  {set.priceHint && (
+                    <span className="absolute right-2.5 bottom-2.5 rounded-md bg-blue-950/85 px-2 py-0.5 text-[10px] font-semibold text-white backdrop-blur-sm">
+                      {set.priceHint}
+                    </span>
+                  )}
                 </div>
 
                 <div className="flex flex-1 flex-col justify-between p-4">
@@ -86,7 +91,7 @@ export default function SixSets({ selectedSets, onToggleSet }) {
 
                   <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3">
                     <span className="text-[11px] font-medium text-slate-400">
-                      {set.items.length} items
+                      {set.items?.length || 0} items
                     </span>
                     <span
                       className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-[11px] font-semibold transition ${

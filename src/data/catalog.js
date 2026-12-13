@@ -10,6 +10,15 @@ export const BRAND = {
   shortLocation: "Ramanattukara, Kozhikode",
   hours: "Monday to Saturday, 9:30 AM to 6:00 PM",
   email: "connect@welmoxxession.com",
+  heroEyebrow: "Corporate Gift Boxes & Branded Merchandise",
+  heroSubheadline:
+    "Gift sets and branded merchandise for teams, clients, dealers and event guests. Chosen to be used, branded with your logo, and packed for each recipient.",
+  heroImages: [
+    "/images/hero-box.jpg",
+    "/images/hero-executive.jpg",
+    "/images/hero-apparel.jpg",
+    "/images/hero-tumbler.jpg",
+  ],
 };
 
 export const OCCASIONS = [

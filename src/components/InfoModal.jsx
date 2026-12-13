@@ -1,29 +1,28 @@
 import React from "react";
 import { X } from "lucide-react";
-import { BRAND } from "../data/catalog";
 
-const INFO_CONTENT = {
-  branding: {
-    title: "In-House Branding & Mockups",
-    body: `Before any order enters production, ${BRAND.name} sends digital visual mockups with your logo placed on every bottle, diary, pen, apparel piece, and rigid box. We support UV flatbed printing, laser engraving, screen printing, embroidery, and blind debossing.`,
-  },
-  shipping: {
-    title: "Shipping & Dispatch",
-    body: `Orders are packed and dispatched from our studio at ${BRAND.address}. We support single-location bulk drops as well as doorstep multi-address courier dispatch across India and abroad.`,
-  },
-  privacy: {
-    title: "Privacy Policy",
-    body: `The quote builder on this website prepares your brief directly in your browser and opens WhatsApp when you choose to send it. No personal details are stored in third-party tracking databases on this site.`,
-  },
-  terms: {
-    title: "Terms & Conditions",
-    body: `Production begins only after your formal approval of the digital mockup, item specification, and quotation. Delivery timelines depend on order quantity and customization method.`,
-  },
-};
+export default function InfoModal({ brand, infoKey, onClose }) {
+  const infoContent = {
+    branding: {
+      title: "In-House Branding & Mockups",
+      body: `Before any order enters production, ${brand.name} sends digital visual mockups with your logo placed on every bottle, diary, pen, apparel piece, and rigid box. We support UV flatbed printing, laser engraving, screen printing, embroidery, and blind debossing.`,
+    },
+    shipping: {
+      title: "Shipping & Dispatch",
+      body: `Orders are packed and dispatched from our studio at ${brand.address}. We support single-location bulk drops as well as doorstep multi-address courier dispatch across India and abroad.`,
+    },
+    privacy: {
+      title: "Privacy Policy",
+      body: `The quote builder on this website prepares your brief directly in your browser and opens WhatsApp when you choose to send it. No personal details are stored in third-party tracking databases on this site.`,
+    },
+    terms: {
+      title: "Terms & Conditions",
+      body: `Production begins only after your formal approval of the digital mockup, item specification, and quotation. Delivery timelines depend on order quantity and customization method.`,
+    },
+  };
 
-export default function InfoModal({ infoKey, onClose }) {
-  if (!infoKey || !INFO_CONTENT[infoKey]) return null;
-  const content = INFO_CONTENT[infoKey];
+  if (!infoKey || !infoContent[infoKey]) return null;
+  const content = infoContent[infoKey];
 
   return (
     <div
